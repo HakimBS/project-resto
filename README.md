@@ -40,7 +40,6 @@ The goal of this project is to simulate a real-world food delivery system using 
 
 ### Database
 - SQL
-- 
 ---
 
 👨‍💻 Project Team
