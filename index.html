@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tabouna Express — Livraison Food Tunisien</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>🛒 Mon Panier</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <div class="empty-icon">🫙</div>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0 DT</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">
+      <span>Commander maintenant</span>
+      <span>→</span>
+    </button>
+  </div>
+</div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Tabouna<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#zones">Zones</a></li>
+    <li>
+      <button class="nav-login-btn" onclick="openLogin()" id="navLoginBtn">🔐 Connexion</button>
+      <div class="nav-user-pill" id="navUserPill" onclick="handleLogout()">
+        <span id="navUserName">👤 Ahmed</span>
+        <span style="font-size:0.7rem;opacity:0.6">· Déconnexion</span>
+      </div>
+    </li>
+    <li><a href="#menu" class="nav-cta">Commander</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="dot"></span> Livraison en 30 min · Tunis
+    </div>
+    <h1 class="hero-title">
+      La Cuisine<br>
+      <span class="accent">Tunisienne</span>
+      <span class="gold">Livrée</span><br>
+      Chez Vous
+    </h1>
+    <p class="hero-sub">Couscous, Brik, Lablabi, Makloub... Les saveurs authentiques de Tunisie, fraîchement préparées et livrées rapidement à votre porte.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary"><span>🍽️</span> Commander maintenant</a>
+      <a href="#how" class="btn-secondary">
+        <div class="play-icon">▶</div>
+        <span>Comment ça marche</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" data-target="12000">0</div>
+        <div class="stat-label">Clients satisfaits</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">Plats traditionnels</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="30">0</div>
+        <div class="stat-label">Min de livraison</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-plate-wrap">
+      <div class="plate-ring">
+        <div class="plate-inner">
+          <span class="food-emoji">🫕</span>
+        </div>
+      </div>
+      <div class="floating-card card1">
+        <span class="card-icon">🌶️</span>
+        <div>
+          <div>Harissa fraîche</div>
+          <div class="card-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="floating-card card2">
+        <span class="card-icon">⚡</span>
+        <div>
+          <div>Livraison rapide</div>
+          <div style="font-size:0.75rem;color:#888">30 min garantis</div>
+        </div>
+      </div>
+      <div class="floating-card card3">
+        <span class="card-icon">🏷️</span>
+        <div>
+          <div>-15% ce soir</div>
+          <div style="font-size:0.75rem;color:var(--rouge);font-weight:700">Code: TABOUNA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
