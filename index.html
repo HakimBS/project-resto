@@ -313,3 +313,102 @@
         <p class="lp-quote">"La nourriture est notre terrain commun, un <strong>langage universel</strong> que tout le monde parle."</p>
       </div>
     </div>
+
+    
+<div class="lp-right">
+      <div class="lp-arch"></div>
+      <div class="lp-arch2"></div>
+      <button class="lp-close" onclick="closeLogin()">✕</button>
+
+      <div class="form-wrapper">
+        <div class="form-welcome">Bienvenue</div>
+        <h2 class="form-title">Bon <span>Appétit</span> 👋</h2>
+        <p class="form-sub">Connectez-vous pour commander vos plats tunisiens favoris.</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login')">Se connecter</button>
+          <button class="auth-tab" onclick="switchAuthTab('register')">S'inscrire</button>
+          <div class="tab-slider" id="tabSlider"></div>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" novalidate>
+
+          <div class="field-group register-only" id="nameField">
+            <label class="field-label">Prénom &amp; Nom</label>
+            <div class="field-wrap">
+              <span class="field-icon">👤</span>
+              <input type="text" class="field-input" id="nameInput" placeholder="Ahmed Ben Salah"/>
+            </div>
+          </div>
+
+          <div class="field-group register-only" id="phoneField">
+            <label class="field-label">Téléphone</label>
+            <div class="field-wrap">
+              <span class="field-icon">📱</span>
+              <input type="tel" class="field-input" id="phoneInput" placeholder="+216 XX XXX XXX"/>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Adresse email</label>
+            <div class="field-wrap">
+              <span class="field-icon">✉️</span>
+              <input type="email" class="field-input" id="emailInput" placeholder="vous@example.com"/>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Mot de passe</label>
+            <div class="field-wrap">
+              <span class="field-icon">🔒</span>
+              <input type="password" class="field-input" id="passwordInput" placeholder="••••••••"/>
+              <button type="button" class="pwd-toggle" id="pwdToggle" onclick="togglePwd()">👁️</button>
+            </div>
+            <div class="strength-bar" id="strengthBar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div class="strength-label" id="strengthLabel"></div>
+          </div>
+
+          <div class="field-group register-only" id="confirmField">
+            <label class="field-label">Confirmer le mot de passe</label>
+            <div class="field-wrap">
+              <span class="field-icon">🔐</span>
+              <input type="password" class="field-input" id="confirmInput" placeholder="••••••••"/>
+            </div>
+          </div>
+
+          <div class="extras-row" id="extrasRow">
+            <label class="remember-check" onclick="toggleRemember(this)">
+              <div class="custom-check" id="rememberCheck"></div>
+              <span class="check-label">Se souvenir de moi</span>
+            </label>
+            <a href="#" class="forgot-link" id="forgotLink" onclick="handleForgot(event)">Mot de passe oublié ?</a>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text" id="btnText">Se connecter 🚀</span>
+            <div class="btn-spinner"></div>
+          </button>
+        </form>
+
+        <div class="lp-divider">ou continuer avec</div>
+
+        <div class="lp-social-btns">
+          <button class="lp-social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+          <button class="lp-social-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+        </div>
+
+        <div class="bottom-link" id="bottomLink">
+          Pas encore de compte ?
+          <a href="#" onclick="switchAuthTab('register'); return false;">S'inscrire gratuitement</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
