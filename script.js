@@ -12,3 +12,36 @@ const menuData = [
   { id:11, name:"Kamounia",             desc:"Ragoût de foie de veau aux épices, cumin et tomates fraîches.",                     price:13, img:"https://voyage-tunisie.info/wp-content/uploads/2017/12/Kammounia-1-768x577.jpg",                                                     category:"plats",    badge:null,          rating:4.5, reviews:54  },
   { id:12, name:"Mlabbes Douceurs",     desc:"Amandes enrobées de sucre coloré, la friandise tunisienne par excellence.",         price:5,  img:"http://masmoudi.tn/cdn/shop/articles/Le-Mlabes_1024x1024.jpg?v=1676966765",                                                         category:"desserts", badge:null,          rating:4.4, reviews:31  },
 ];
+// STATE
+let cart          = [];
+let authTab       = "login";
+let pwdVisible    = false;
+let rememberChecked = false;
+let currentUser   = null;
+ 
+// NAVBAR SCROLL
+window.addEventListener("scroll", () => {
+  document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+});
+// COUNTER ANIMATION
+function animateCounter(el, target) {
+  let n = 0;
+  const step = Math.ceil(target / 80);
+  const t = setInterval(() => {
+    n += step;
+    if (n >= target) { n = target; clearInterval(t); }
+    el.textContent = n.toLocaleString("fr");
+  }, 20);
+}
+ 
+// INTERSECTION OBSERVER
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (!entry.isIntersecting) return;
+    setTimeout(() => entry.target.classList.add("visible"), i * 100);
+    entry.target.querySelectorAll("[data-target]").forEach(el =>
+      animateCounter(el, parseInt(el.dataset.target))
+    );
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.15 });
