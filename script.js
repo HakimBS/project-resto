@@ -45,3 +45,42 @@ const observer = new IntersectionObserver(entries => {
     observer.unobserve(entry.target);
   });
 }, { threshold: 0.15 });
+function renderMenu(filter) {
+  const grid  = document.getElementById("menuGrid");
+  const items = filter === "all" ? menuData : menuData.filter(i => i.category === filter);
+ 
+  grid.innerHTML = items.map((item, idx) => `
+    <div class="food-card" style="transition-delay:${idx * 0.07}s">
+      <div class="food-img" style="background:#f0ebe3;padding:0;overflow:hidden;">
+        <img
+          src="${item.img}"
+          alt="${item.name}"
+          onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80'"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease;"
+          class="food-real-img"
+        />
+        ${item.badge ? `<span class="food-badge">${item.badge}</span>` : ""}
+      </div>
+      <div class="food-body">
+        <div class="food-rating">
+          <span class="stars">${"★".repeat(Math.floor(item.rating))}${"☆".repeat(5 - Math.floor(item.rating))}</span>
+          <span>${item.rating} (${item.reviews} avis)</span>
+        </div>
+        <div class="food-name">${item.name}</div>
+        <div class="food-desc">${item.desc}</div>
+        <div class="food-footer">
+          <div class="food-price">${item.price} DT <span>/ portion</span></div>
+          <button class="add-btn" onclick="addToCart(${item.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+ 
+  grid.querySelectorAll(".food-card").forEach(el => observer.observe(el));
+}
+ 
+function filterMenu(cat, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderMenu(cat);
+}
