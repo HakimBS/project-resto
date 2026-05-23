@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+{% block title %}Menu{% endblock %}
+
+{% block body %}
+<div class="tb-page-header pt-5">
+  <div class="container text-center py-5">
+    <span class="tb-tag">Notre Menu</span>
+    <h1 class="tb-section-title">Saveurs <span>Authentiques</span> de Tunisie</h1>
+    <p class="text-muted">{{ dishes|length }} plats préparés avec amour</p>
+
+    {# Recherche #}
+    <form action="{{ path('app_menu_search') }}" method="GET" class="d-flex justify-content-center mt-3 gap-2">
+      <input type="search" name="q" class="form-control tb-search-input" placeholder="Rechercher un plat..." style="max-width:350px"/>
+      <button type="submit" class="btn tb-btn-primary">🔍</button>
+    </form>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    {# Onglets catégories #}
+    <div class="tb-menu-tabs d-flex flex-wrap justify-content-center gap-2 mb-5">
+      <button class="tb-tab-btn active" data-slug="all" onclick="filterDishes('all', this)">Tout voir</button>
+      {% for cat in categories %}
+        <button class="tb-tab-btn" data-slug="{{ cat.slug }}" onclick="filterDishes('{{ cat.slug }}', this)">
+          {{ cat.icon }} {{ cat.name }}
+        </button>
+      {% endfor %}
+    </div>
+
+    {# Grille des plats — toute la BDD #}
+    <div class="row g-4" id="menuGrid">
+      {% for dish in dishes %}
+        {% include 'home/_dish_card.html.twig' with { dish: dish } %}
+      {% else %}
+        <div class="col text-center py-5 text-muted">
+          <div style="font-size:4rem">🫙</div>
+          <p>Aucun plat disponible pour le moment.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+async function filterDishes(slug, btn) {
+  document.querySelectorAll('.tb-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const grid = document.getElementById('menuGrid');
+  grid.style.opacity = '0.4';
+
+  const r = await fetch(`/menu/filter/${slug}`);
+  const dishes = await r.json();
+
+  if (!dishes.length) {
+    grid.innerHTML = `<div class="col text-center py-5 text-muted"><div style="font-size:4rem">🫙</div><p>Aucun plat dans cette catégorie.</p></div>`;
+    grid.style.opacity = '1';
+    return;
+  }
+
+  grid.innerHTML = dishes.map(d => `
+    <div class="col-sm-6 col-lg-4">
+      <div class="tb-food-card h-100">
+        <div class="tb-food-img">
+          <img src="${d.imageUrl || ''}" alt="${d.name}"
+               onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'"
+               class="img-fluid w-100 h-100 object-fit-cover" loading="lazy"/>
+          ${d.badge ? `<span class="tb-food-badge">${d.badge}</span>` : ''}
+        </div>
+        <div class="tb-food-body p-3">
+          <div class="tb-rating small mb-1">
+            ${'★'.repeat(Math.floor(d.rating))}${'☆'.repeat(5 - Math.floor(d.rating))}
+            <span class="text-muted ms-1">${d.rating} (${d.reviewCount} avis)</span>
+          </div>
+          <div class="tb-food-name fw-bold">${d.name}</div>
+          <div class="tb-food-desc text-muted small mb-3">${d.description}</div>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="tb-food-price fw-bold">${d.price} DT <small class="text-muted">/portion</small></span>
+            <button class="btn tb-add-btn" onclick="addToCart(${d.id}, '${d.name}')">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  grid.style.opacity = '1';
+}
+</script>
+{% endblock %}

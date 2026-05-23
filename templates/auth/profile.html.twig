@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon Profil{% endblock %}
+
+{% block body %}
+<div class="tb-page-header pt-5">
+  <div class="container text-center py-5">
+    <h1 class="tb-section-title">Mon <span>Profil</span></h1>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container" style="max-width:600px">
+    <div class="tb-card p-4">
+      <div class="text-center mb-4">
+        <div style="font-size:4rem">👤</div>
+        <h4 class="fw-bold">{{ app.user.fullName }}</h4>
+        <span class="badge bg-success">{{ app.user.roles|join(', ') }}</span>
+      </div>
+
+      {{ form_start(form, { attr: { class: '' } }) }}
+        <div class="mb-3">
+          {{ form_label(form.fullName, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          {{ form_widget(form.fullName, { attr: { class: 'form-control' } }) }}
+        </div>
+        <div class="mb-3">
+          {{ form_label(form.email, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          {{ form_widget(form.email, { attr: { class: 'form-control' } }) }}
+          <div class="form-text text-muted">L'email ne peut pas être modifié.</div>
+        </div>
+        <div class="mb-3">
+          {{ form_label(form.phone, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          {{ form_widget(form.phone, { attr: { class: 'form-control' } }) }}
+        </div>
+        <div class="mb-4">
+          {{ form_label(form.address, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          {{ form_widget(form.address, { attr: { class: 'form-control' } }) }}
+        </div>
+        <button type="submit" class="btn tb-btn-primary w-100">✅ Sauvegarder</button>
+      {{ form_end(form) }}
+
+      <div class="text-center mt-3">
+        <a href="{{ path('app_order_history') }}" class="btn btn-outline-secondary">
+          <i class="bi bi-clock-history me-1"></i>Voir mes commandes
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Tabouna Express{% endblock %} — Livraison Food Tunisien</title>
+  <meta name="description" content="{% block meta_description %}La cuisine tunisienne authentique livrée chez vous à Tunis en 30 min.{% endblock %}"/>
+
+  {# Bootstrap 5 CDN #}
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  {# Google Fonts — identiques à l'original #}
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  {# CSS principal #}
+  <link rel="stylesheet" href="{{ asset('css/tabouna.css') }}"/>
+
+  {% block stylesheets %}{% endblock %}
+</head>
+<body>
+
+{# ── TOAST Bootstrap ───────────────────────────────────────── #}
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  {% for label, messages in app.flashes %}
+    {% for msg in messages %}
+      <div class="toast align-items-center text-white
+        {% if label == 'success' %}bg-success{% elseif label == 'danger' or label == 'error' %}bg-danger{% elseif label == 'warning' %}bg-warning text-dark{% else %}bg-dark{% endif %}
+        border-0 show" role="alert" data-bs-autohide="true" data-bs-delay="4000">
+        <div class="d-flex">
+          <div class="toast-body fw-semibold">{{ msg }}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    {% endfor %}
+  {% endfor %}
+</div>
+
+{# ── NAVBAR ────────────────────────────────────────────────── #}
+<nav class="navbar navbar-expand-lg tb-navbar fixed-top" id="navbar">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand tb-logo" href="{{ path('app_home') }}">
+      Tabouna<span class="tb-dot">.</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link tb-link" href="{{ path('app_home') }}#how">Comment ça marche</a></li>
+        <li class="nav-item"><a class="nav-link tb-link" href="{{ path('app_menu') }}">Menu</a></li>
+        <li class="nav-item"><a class="nav-link tb-link" href="{{ path('app_home') }}#reviews">Avis</a></li>
+        <li class="nav-item"><a class="nav-link tb-link" href="{{ path('app_home') }}#zones">Zones</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        {# Panier #}
+        <a href="{{ path('app_cart_index') }}" class="tb-cart-btn" id="navCartBtn">
+          <i class="bi bi-bag"></i>
+          <span class="tb-cart-badge" id="navCartCount">0</span>
+        </a>
+
+        {% if app.user %}
+          {# Utilisateur connecté #}
+          <div class="dropdown">
+            <button class="btn tb-user-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i>
+              {{ app.user.firstName }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="{{ path('app_profile_index') }}"><i class="bi bi-person me-2"></i>Mon profil</a></li>
+              <li><a class="dropdown-item" href="{{ path('app_order_history') }}"><i class="bi bi-clock-history me-2"></i>Mes commandes</a></li>
+              {% if is_granted('ROLE_ADMIN') %}
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="{{ path('app_admin_dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>Admin</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item text-muted" href="{{ path('app_logout') }}">
+                  <i class="bi bi-box-arrow-right me-2"></i>Déconnexion
+                </a>
+              </li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{{ path('app_login') }}" class="btn tb-btn-login">
+            <i class="bi bi-lock me-1"></i>Connexion
+          </a>
+          <a href="{{ path('app_menu') }}" class="btn tb-btn-order">
+            Commander
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+{# ── CONTENU PRINCIPAL ─────────────────────────────────────── #}
+<main>
+  {% block body %}{% endblock %}
+</main>
+
+{# ── FOOTER ────────────────────────────────────────────────── #}
+{% block footer %}
+<footer class="tb-footer">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="tb-logo mb-3" style="font-size:2rem">Tabouna<span class="tb-dot">.</span></div>
+        <p class="text-muted small">La meilleure cuisine tunisienne, fraîchement préparée et livrée rapidement. Un goût authentique, une expérience moderne.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="tb-social">📘</a>
+          <a href="#" class="tb-social">📸</a>
+          <a href="#" class="tb-social">🐦</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="fw-bold mb-3">Navigation</h6>
+        <ul class="list-unstyled small text-muted">
+          <li class="mb-1"><a href="{{ path('app_menu') }}" class="tb-footer-link">Notre menu</a></li>
+          <li class="mb-1"><a href="{{ path('app_home') }}#how" class="tb-footer-link">Comment ça marche</a></li>
+          <li class="mb-1"><a href="{{ path('app_home') }}#zones" class="tb-footer-link">Zones de livraison</a></li>
+          <li class="mb-1"><a href="{{ path('app_home') }}#reviews" class="tb-footer-link">Avis clients</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold mb-3">Informations</h6>
+        <ul class="list-unstyled small text-muted">
+          <li class="mb-1"><a href="#" class="tb-footer-link">À propos de nous</a></li>
+          <li class="mb-1"><a href="#" class="tb-footer-link">Politique de confidentialité</a></li>
+          <li class="mb-1"><a href="#" class="tb-footer-link">Conditions d'utilisation</a></li>
+          <li class="mb-1"><a href="#" class="tb-footer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <ul class="list-unstyled small text-muted">
+          <li class="mb-1">📞 +216 71 000 000</li>
+          <li class="mb-1">📧 contact@tabouna.tn</li>
+          <li class="mb-1">📍 Tunis, Tunisie</li>
+          <li class="mb-1">🕐 7j/7 · 11h - 23h</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="tb-footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center py-3">
+      <small class="text-muted">© {{ "now"|date("Y") }} Tabouna Express. Tous droits réservés. 🇹🇳</small>
+      <small class="text-muted">Fait avec ❤️ en Tunisie</small>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+
+{# ── CART WIDGET FLOTTANT ──────────────────────────────────── #}
+<a href="{{ path('app_cart_index') }}" class="tb-cart-widget" id="cartWidget">
+  🛒
+  <span class="tb-cart-widget-count" id="cartWidgetCount">0</span>
+</a>
+
+{# Bootstrap JS #}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{# Scripts globaux #}
+<script>
+// Init toasts Bootstrap
+document.querySelectorAll('.toast').forEach(el => new bootstrap.Toast(el).show());
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('tb-scrolled', window.scrollY > 50);
+});
+
+// Charger le compte panier depuis l'API session
+async function refreshCartCount() {
+  try {
+    const r = await fetch('{{ path("app_cart_data") }}');
+    const d = await r.json();
+    const count = d.cart_count || 0;
+    document.querySelectorAll('#navCartCount, #cartWidgetCount').forEach(el => el.textContent = count);
+    const widget = document.getElementById('cartWidget');
+    if (widget) widget.classList.toggle('has-items', count > 0);
+  } catch(e) {}
+}
+refreshCartCount();
+
+// Ajouter au panier (appelé depuis les cartes menu)
+async function addToCart(dishId, dishName) {
+  const token = document.querySelector('meta[name="csrf-token"]')?.content || '';
+  const r = await fetch(`/panier/ajouter/${dishId}`, {
+    method: 'POST',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  });
+  const d = await r.json();
+  if (d.message) {
+    showToast(d.message, 'success');
+    refreshCartCount();
+    // Animation widget
+    const w = document.getElementById('cartWidget');
+    w.style.transform = 'scale(1.3)';
+    setTimeout(() => w.style.transform = '', 300);
+  }
+}
+
+// Toast custom
+function showToast(msg, type = 'info') {
+  const c = document.querySelector('.toast-container');
+  const div = document.createElement('div');
+  div.className = `toast align-items-center text-white border-0 show ${type === 'success' ? 'bg-success' : 'bg-dark'}`;
+  div.setAttribute('data-bs-autohide', 'true');
+  div.setAttribute('data-bs-delay', '3000');
+  div.innerHTML = `<div class="d-flex"><div class="toast-body fw-semibold">${msg}</div>
+    <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+  c.appendChild(div);
+  new bootstrap.Toast(div).show();
+  setTimeout(() => div.remove(), 4000);
+}
+</script>
+
+{% block javascripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+{% block title %}Valider la commande{% endblock %}
+
+{% block body %}
+<div class="tb-page-header pt-5">
+  <div class="container text-center py-5">
+    <h1 class="tb-section-title">Valider ma <span>Commande</span></h1>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      {# Formulaire de commande #}
+      <div class="col-lg-7">
+        <div class="tb-card p-4">
+          <h5 class="fw-bold mb-4">🛵 Informations de livraison</h5>
+
+          {{ form_start(form) }}
+
+            <div class="mb-3">
+              {{ form_label(form.deliveryAddress, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+              {{ form_widget(form.deliveryAddress) }}
+              {{ form_errors(form.deliveryAddress) }}
+            </div>
+
+            <div class="mb-3">
+              {{ form_label(form.paymentMethod, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+              <div class="d-flex gap-3 mt-2">
+                {{ form_widget(form.paymentMethod) }}
+              </div>
+              {{ form_errors(form.paymentMethod) }}
+            </div>
+
+            <div class="mb-3">
+              {{ form_label(form.promoCode, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+              <div class="input-group">
+                {{ form_widget(form.promoCode, { attr: { class: 'form-control text-uppercase' } }) }}
+                <span class="input-group-text">🏷️</span>
+              </div>
+              <div class="form-text text-success">Essayez le code <strong>TABOUNA</strong> pour -15% !</div>
+            </div>
+
+            <div class="mb-4">
+              {{ form_label(form.notes, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+              {{ form_widget(form.notes) }}
+            </div>
+
+            <button type="submit" class="btn tb-btn-primary w-100 py-3 fw-bold fs-5">
+              ✅ Confirmer la commande
+            </button>
+
+          {{ form_end(form) }}
+        </div>
+      </div>
+
+      {# Récapitulatif commande #}
+      <div class="col-lg-5">
+        <div class="tb-card p-4">
+          <h5 class="fw-bold mb-3">📋 Récapitulatif</h5>
+          {% for ci in cart_items %}
+            <div class="d-flex justify-content-between align-items-center mb-2 small">
+              <div>
+                <span class="fw-semibold">{{ ci.dish.name }}</span>
+                <span class="text-muted"> × {{ ci.qty }}</span>
+              </div>
+              <span>{{ ci.sub|number_format(3) }} DT</span>
+            </div>
+          {% endfor %}
+          <hr/>
+          <div class="d-flex justify-content-between fw-bold fs-5">
+            <span>Total</span>
+            <span class="text-danger">{{ subtotal|number_format(3) }} DT</span>
+          </div>
+          <div class="text-muted small mt-2">⏱ Livraison estimée : 25 — 40 min</div>
+        </div>
+
+        {# Infos utilisateur #}
+        <div class="tb-card p-3 mt-3">
+          <div class="d-flex align-items-center gap-2">
+            <div style="font-size:2rem">👤</div>
+            <div>
+              <div class="fw-bold">{{ app.user.fullName }}</div>
+              <div class="text-muted small">{{ app.user.email }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

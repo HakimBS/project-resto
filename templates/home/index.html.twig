@@ -1,0 +1,299 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tabouna Express{% endblock %}
+
+{% block body %}
+
+{# ── HERO ───────────────────────────────────────────────────── #}
+<section id="hero" class="tb-hero">
+  <div class="tb-hero-bg-pattern"></div>
+  <div class="container">
+    <div class="row align-items-center min-vh-100 pt-5">
+      <div class="col-lg-7 tb-hero-content" data-aos="fade-right">
+        <h1 class="tb-hero-title">
+          La Cuisine<br>
+          <span class="tb-accent">Tunisienne</span>
+          <span class="tb-gold">Livrée</span><br>
+          Chez Vous
+        </h1>
+        <p class="tb-hero-sub">
+          Couscous, Brik, Lablabi, Makloub... Les saveurs authentiques de Tunisie,
+          fraîchement préparées et livrées rapidement à votre porte.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{{ path('app_menu') }}" class="btn tb-btn-primary btn-lg">
+            🍽️ Commander maintenant
+          </a>
+          <a href="#how" class="btn tb-btn-ghost btn-lg">
+            <span class="tb-play-icon">▶</span> Comment ça marche
+          </a>
+        </div>
+        <div class="tb-hero-stats mt-5 d-flex gap-4 flex-wrap">
+          <div class="tb-stat">
+            <div class="tb-stat-num" data-target="12000">0</div>
+            <div class="tb-stat-label">Clients satisfaits</div>
+          </div>
+          <div class="tb-stat">
+            <div class="tb-stat-num" data-target="50">0</div>
+            <div class="tb-stat-label">Plats traditionnels</div>
+          </div>
+          <div class="tb-stat">
+            <div class="tb-stat-num" data-target="30">0</div>
+            <div class="tb-stat-label">Min de livraison</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center mt-5 mt-lg-0">
+        <div class="tb-hero-plate-wrap">
+          <div class="tb-plate-ring">
+            <div class="tb-plate-inner">
+              <span class="tb-food-emoji">🫕</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ── COMMENT ÇA MARCHE ──────────────────────────────────────── #}
+<section id="how" class="py-6 bg-white">
+  <div class="container text-center">
+    <span class="tb-tag">Simple &amp; Rapide</span>
+    <h2 class="tb-section-title">Comment <span>ça marche</span> ?</h2>
+    <div class="row g-4 mt-3">
+      {% set steps = [
+        { num: '01', icon: '📱', title: 'Choisissez vos plats',     desc: 'Parcourez notre menu riche en spécialités tunisiennes authentiques.' },
+        { num: '02', icon: '🛒', title: 'Ajoutez au panier',        desc: 'Composez votre repas selon vos envies et votre appétit.' },
+        { num: '03', icon: '💳', title: 'Payez en ligne',           desc: 'Paiement sécurisé par carte ou à la livraison en espèces.' },
+        { num: '04', icon: '🛵', title: 'Recevez votre commande',   desc: 'Notre livreur arrive en 30 min avec votre repas chaud.' },
+      ] %}
+      {% for step in steps %}
+        <div class="col-sm-6 col-lg-3">
+          <div class="tb-step-card h-100 fade-in">
+            <div class="tb-step-num">{{ step.num }}</div>
+            <div class="tb-step-emoji">{{ step.icon }}</div>
+            <h3 class="h5 fw-bold mt-2">{{ step.title }}</h3>
+            <p class="text-muted small">{{ step.desc }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ── MENU APERÇU ────────────────────────────────────────────── #}
+<section id="menu" class="py-6">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="tb-tag">Notre Menu</span>
+      <h2 class="tb-section-title">Saveurs <span>Authentiques</span> de Tunisie</h2>
+    </div>
+
+    {# Onglets catégories #}
+    <div class="tb-menu-tabs d-flex flex-wrap justify-content-center gap-2 mb-4">
+      <button class="tb-tab-btn active" data-filter="all" onclick="filterHome('all', this)">Tout voir</button>
+      {% for cat in categories %}
+        <button class="tb-tab-btn" data-filter="{{ cat.slug }}" onclick="filterHome('{{ cat.slug }}', this)">
+          {{ cat.icon }} {{ cat.name }}
+        </button>
+      {% endfor %}
+    </div>
+
+    {# Grille des plats — rendu côté serveur #}
+    <div class="row g-4" id="homeMenuGrid">
+      {% for dish in featured_dishes %}
+        {% include 'home/_dish_card.html.twig' with { dish: dish } %}
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ path('app_menu') }}" class="btn tb-btn-primary btn-lg">
+        Voir tout le menu <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# ── PROMO ──────────────────────────────────────────────────── #}
+<section id="promo" class="tb-promo">
+  <div class="tb-promo-pattern"></div>
+  <div class="container py-6">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-danger mb-3 px-3 py-2">🔥 Offre limitée — Ce soir seulement</span>
+        <h2 class="tb-promo-title">15% de réduction<br>sur votre première commande</h2>
+        <p class="text-muted">Utilisez le code promo ci-dessous et découvrez l'authenticité de la cuisine tunisienne livrée directement chez vous.</p>
+        <div class="d-flex align-items-center gap-3 mt-3">
+          <div class="tb-code-box">TABOUNA</div>
+          <button class="btn tb-btn-ghost" onclick="copyPromoCode()">📋 Copier le code</button>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <span style="font-size:8rem">🌶️</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ── AVIS CLIENTS ───────────────────────────────────────────── #}
+<section id="reviews" class="py-6 bg-white">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="tb-tag">Avis Clients</span>
+      <h2 class="tb-section-title">Ce que disent <span>nos clients</span></h2>
+    </div>
+    <div class="row g-4">
+      {% set reviews = [
+        { name: 'Sarra Ben Ali',    city: 'Tunis Centre', avatar: '👩', rating: 5, text: 'Absolument délicieux ! Le couscous était exactement comme celui de ma grand-mère. Livraison rapide, tout chaud à la porte.' },
+        { name: 'Mohamed Trabelsi', city: 'La Marsa',     avatar: '👨', rating: 5, text: 'La Brik était parfaite, croustillante et l\'oeuf parfaitement coulant. Je recommande à tous les amoureux de la cuisine tunisienne.' },
+        { name: 'Amira Khelil',     city: 'Carthage',     avatar: '👩', rating: 5, text: 'Enfin une livraison qui respecte les vraies saveurs tunisiennes. Les makroudh maison sont incroyables. Je commande chaque semaine !' },
+        { name: 'Youssef Mansouri', city: 'Tunis',        avatar: '🧔', rating: 4, text: 'Très bonne qualité et livraison en 35 minutes. La Lablabi était savoureuse. Je reviendrai sûrement.' },
+        { name: 'Fatma Gharbi',     city: 'Tunis Centre', avatar: '👩', rating: 5, text: 'Le service est impeccable et les plats vraiment authentiques. Bravo à toute l\'équipe !' },
+        { name: 'Hatem Oueslati',   city: 'La Marsa',     avatar: '👨', rating: 5, text: 'Livraison ultra rapide, emballages soignés, et surtout une cuisine à tomber par terre. L\'Ojja était parfaite !' },
+      ] %}
+      {% for r in reviews %}
+        <div class="col-md-6 col-lg-4">
+          <div class="tb-review-card h-100 fade-in">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="tb-reviewer-avatar">{{ r.avatar }}</div>
+              <div>
+                <div class="fw-bold">{{ r.name }}</div>
+                <div class="text-muted small">📍 {{ r.city }}</div>
+              </div>
+              <div class="ms-auto tb-stars">
+  {% for i in 1..r.rating %}★{% endfor %}
+</div>
+            </div>
+            <p class="text-muted small">{{ r.text }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ── ZONES DE LIVRAISON ─────────────────────────────────────── #}
+<section id="zones" class="py-6">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="tb-tag">Zones de Livraison</span>
+      <h2 class="tb-section-title">Nous livrons dans <span>tout Tunis</span></h2>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="tb-zone-map">
+          <div class="tb-map-visual">
+            🗺️
+            <div class="tb-city-dot" style="top:20%;left:30%"></div>
+            <div class="tb-city-dot" style="top:60%;left:65%"></div>
+            <div class="tb-city-dot" style="top:40%;left:20%"></div>
+            <div class="tb-city-dot" style="top:75%;left:45%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        {% set zones = [
+          { icon: '🏛️', name: 'Tunis Centre', time: '20 — 30 min', available: true },
+          { icon: '🏙️', name: 'La Marsa',     time: '30 — 45 min', available: true },
+          { icon: '🌊', name: 'Carthage',     time: '25 — 40 min', available: true },
+          { icon: '🏗️', name: 'Ariana',       time: '35 — 50 min', available: false },
+          { icon: '🏘️', name: 'Ben Arous',    time: '35 — 50 min', available: false },
+        ] %}
+        <div class="d-flex flex-column gap-3">
+          {% for z in zones %}
+            <div class="tb-zone-item d-flex align-items-center gap-3">
+              <span style="font-size:1.5rem">{{ z.icon }}</span>
+              <div class="flex-grow-1">
+                <div class="fw-bold">{{ z.name }}</div>
+                <div class="text-muted small">{{ z.time }}</div>
+              </div>
+              {% if z.available %}
+                <span class="badge tb-badge-available">Disponible</span>
+              {% else %}
+                <span class="badge tb-badge-soon">Bientôt</span>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block javascripts %}
+<script>
+// Counter animation
+function animateCounter(el, target) {
+  let n = 0;
+  const step = Math.ceil(target / 80);
+  const t = setInterval(() => {
+    n += step;
+    if (n >= target) { n = target; clearInterval(t); }
+    el.textContent = n.toLocaleString('fr');
+  }, 20);
+}
+
+// IntersectionObserver pour animations fade-in
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (!e.isIntersecting) return;
+    setTimeout(() => e.target.classList.add('visible'), i * 100);
+    e.target.querySelectorAll('[data-target]').forEach(el =>
+      animateCounter(el, parseInt(el.dataset.target))
+    );
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in, .tb-step-card, .tb-stat-num').forEach(el => io.observe(el));
+document.querySelectorAll('.tb-stat-num[data-target]').forEach(el =>
+  io.observe(el.closest('.tb-stat') || el)
+);
+
+// Filtrer menu home via AJAX
+async function filterHome(slug, btn) {
+  document.querySelectorAll('.tb-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const grid = document.getElementById('homeMenuGrid');
+  grid.style.opacity = '0.4';
+
+  const r = await fetch(`/menu/filter/${slug}`);
+  const dishes = await r.json();
+
+  grid.innerHTML = dishes.slice(0, 6).map(d => `
+    <div class="col-sm-6 col-lg-4">
+      <div class="tb-food-card h-100 fade-in visible">
+        <div class="tb-food-img">
+          <img src="${d.imageUrl || ''}" alt="${d.name}"
+               onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'"
+               class="img-fluid w-100 h-100 object-fit-cover"/>
+          ${d.badge ? `<span class="tb-food-badge">${d.badge}</span>` : ''}
+        </div>
+        <div class="tb-food-body p-3">
+          <div class="tb-rating small mb-1">
+            ${'★'.repeat(Math.floor(d.rating))}${'☆'.repeat(5 - Math.floor(d.rating))}
+            <span class="text-muted ms-1">${d.rating} (${d.reviewCount} avis)</span>
+          </div>
+          <div class="tb-food-name fw-bold">${d.name}</div>
+          <div class="tb-food-desc text-muted small mb-3">${d.description}</div>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="tb-food-price fw-bold">${d.price} DT <small class="text-muted">/portion</small></span>
+            <button class="btn tb-add-btn" onclick="addToCart(${d.id}, '${d.name}')">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  grid.style.opacity = '1';
+}
+
+function copyPromoCode() {
+  navigator.clipboard.writeText('TABOUNA');
+  showToast('✅ Code TABOUNA copié !', 'success');
+}
+</script>
+{% endblock %}

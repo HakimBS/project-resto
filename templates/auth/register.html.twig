@@ -1,0 +1,158 @@
+{% extends 'base.html.twig' %}
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="tb-auth-wrap d-flex min-vh-100">
+
+  <div class="tb-auth-left d-none d-lg-flex flex-column align-items-center justify-content-center">
+    <svg class="tb-zellige-canvas" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="zel2" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse">
+          <polygon points="35,3 41,25 62,12 49,32 70,35 49,38 62,58 41,45 35,67 29,45 8,58 21,38 0,35 21,32 8,12 29,25"
+                   fill="none" stroke="#D4AC0D" stroke-width="0.8"/>
+          <rect x="24" y="24" width="22" height="22" transform="rotate(45 35 35)" fill="none" stroke="#C0392B" stroke-width="0.6"/>
+          <circle cx="35" cy="35" r="5" fill="none" stroke="#D4AC0D" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="700" fill="url(#zel2)"/>
+    </svg>
+    <div class="tb-auth-left-content text-center">
+      <div class="tb-logo mb-2" style="font-size:2.5rem;color:#D4AC0D">Tabouna<span style="color:#C0392B">.</span></div>
+      <div class="tb-dish-showcase my-4">
+        <div class="tb-ring-outer"></div>
+        <div class="tb-ring-mid"></div>
+        <div class="tb-center-plate">🫕</div>
+      </div>
+      <p class="text-muted small fst-italic px-4">"Rejoignez notre communauté de <strong>gourmets tunisiens</strong> !"</p>
+    </div>
+  </div>
+
+  <div class="tb-auth-right d-flex align-items-center justify-content-center flex-grow-1">
+    <div class="tb-auth-form-wrap w-100 py-4" style="max-width:430px">
+
+      <div class="tb-form-welcome">Bienvenue</div>
+      <h2 class="tb-form-title">Créez votre <span>Compte</span> 🎉</h2>
+      <p class="text-muted mb-4">Inscrivez-vous pour commander vos plats tunisiens favoris.</p>
+
+      <div class="tb-auth-tabs mb-4">
+        <a href="{{ path('app_login') }}" class="tb-auth-tab">Se connecter</a>
+        <a href="{{ path('app_register') }}" class="tb-auth-tab active">S'inscrire</a>
+      </div>
+
+      {{ form_start(form, { attr: { novalidate: 'novalidate', class: 'tb-register-form' } }) }}
+
+        {# Afficher les erreurs globales du formulaire #}
+        {% if form.vars.errors|length > 0 %}
+          <div class="alert alert-danger">
+            {{ form_errors(form) }}
+          </div>
+        {% endif %}
+
+        {# Nom complet #}
+        <div class="mb-3">
+          {{ form_label(form.fullName, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">👤</span>
+            {{ form_widget(form.fullName, { attr: { class: 'form-control tb-field-input' ~ (form.fullName.vars.errors|length ? ' is-invalid' : '') } }) }}
+          </div>
+          {{ form_errors(form.fullName) }}
+        </div>
+
+        {# Email #}
+        <div class="mb-3">
+          {{ form_label(form.email, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">✉️</span>
+            {{ form_widget(form.email, { attr: { class: 'form-control tb-field-input' ~ (form.email.vars.errors|length ? ' is-invalid' : '') } }) }}
+          </div>
+          {{ form_errors(form.email) }}
+        </div>
+
+        {# Téléphone #}
+        <div class="mb-3">
+          {{ form_label(form.phone, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">📱</span>
+            {{ form_widget(form.phone, { attr: { class: 'form-control tb-field-input' } }) }}
+          </div>
+          {{ form_errors(form.phone) }}
+        </div>
+
+        {# Mot de passe #}
+        <div class="mb-3">
+          {{ form_label(form.plainPassword.first, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">🔒</span>
+            {{ form_widget(form.plainPassword.first, {
+              attr: { class: 'form-control tb-field-input' ~ (form.plainPassword.vars.errors|length ? ' is-invalid' : ''), id: 'regPwd' }
+            }) }}
+            <button type="button" class="tb-pwd-toggle" onclick="toggleReg()">👁️</button>
+          </div>
+          {# Barre de force du mot de passe #}
+          <div class="tb-strength-bar mt-1">
+            <div class="tb-strength-fill" id="strengthFill"></div>
+          </div>
+          <div class="tb-strength-label small" id="strengthLabel"></div>
+          {{ form_errors(form.plainPassword) }}
+        </div>
+
+        {# Confirmation #}
+        <div class="mb-4">
+          {{ form_label(form.plainPassword.second, null, { label_attr: { class: 'form-label tb-field-label' } }) }}
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">🔐</span>
+            {{ form_widget(form.plainPassword.second, { attr: { class: 'form-control tb-field-input' } }) }}
+          </div>
+        </div>
+
+        <button type="submit" class="btn tb-btn-primary w-100 py-3 fw-bold">
+          Créer mon compte 🚀
+        </button>
+
+      {{ form_end(form) }}
+
+      <div class="text-center mt-4 small text-muted">
+        Déjà un compte ?
+        <a href="{{ path('app_login') }}" class="tb-link-rouge fw-semibold">Se connecter</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function toggleReg() {
+  const i = document.getElementById('regPwd');
+  i.type = i.type === 'password' ? 'text' : 'password';
+}
+
+// Force du mot de passe
+document.getElementById('regPwd')?.addEventListener('input', function () {
+  const v = this.value;
+  let score = 0;
+  if (v.length >= 8) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+
+  const lvls = [
+    { w: '15%',  bg: '#e74c3c', txt: 'Trop faible' },
+    { w: '35%',  bg: '#e67e22', txt: 'Faible' },
+    { w: '60%',  bg: '#f39c12', txt: 'Moyen' },
+    { w: '85%',  bg: '#2ecc71', txt: 'Fort' },
+    { w: '100%', bg: '#27ae60', txt: 'Excellent !' },
+  ];
+  const l = lvls[Math.min(score, 4)];
+  const fill = document.getElementById('strengthFill');
+  const lbl  = document.getElementById('strengthLabel');
+  fill.style.width      = v.length ? l.w  : '0';
+  fill.style.background = l.bg;
+  lbl.textContent       = v.length ? l.txt : '';
+  lbl.style.color       = l.bg;
+});
+</script>
+{% endblock %}
+
+{% block footer %}{% endblock %}

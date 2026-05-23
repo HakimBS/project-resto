@@ -1,0 +1,19 @@
+# ═══════════════════════════════════════
+# TABOUNA EXPRESS — Routes
+# ═══════════════════════════════════════
+
+# Chargement auto des attributs #[Route] depuis les controllers
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+# Route de login (utilisée par security.yaml)
+app_login:
+    path: /login
+    controller: App\Controller\SecurityController::login
+
+# Route de logout (gérée par le firewall)
+app_logout:
+    path: /logout

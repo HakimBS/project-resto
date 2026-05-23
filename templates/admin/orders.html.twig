@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin — Commandes{% endblock %}
+
+{% block body %}
+<div class="tb-page-header pt-5">
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <h1 class="tb-section-title mb-0">📦 Gestion des <span>Commandes</span></h1>
+      <a href="{{ path('app_admin_dashboard') }}" class="btn btn-outline-secondary">
+        ← Dashboard
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="py-4">
+  <div class="container">
+    <div class="table-responsive tb-card">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Référence</th>
+            <th>Client</th>
+            <th>Articles</th>
+            <th>Total</th>
+            <th>Paiement</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr id="row{{ order.id }}">
+            <td class="fw-bold text-danger">{{ order.reference }}</td>
+            <td>
+              <div class="fw-semibold">{{ order.customer.fullName }}</div>
+              <div class="text-muted small">{{ order.customer.email }}</div>
+            </td>
+            <td class="small text-muted">{{ order.items|length }} article(s)</td>
+            <td class="fw-bold">{{ order.totalFloat|number_format(3) }} DT</td>
+            <td>{{ order.paymentMethod == 'cash' ? '💵' : '💳' }}</td>
+            <td id="status{{ order.id }}">
+              <span class="badge
+                {% if order.status == 'delivered' %}bg-success
+                {% elseif order.status == 'cancelled' %}bg-danger
+                {% elseif order.status == 'delivery' %}bg-info
+                {% elseif order.status == 'preparing' %}bg-warning text-dark
+                {% elseif order.status == 'confirmed' %}bg-primary
+                {% else %}bg-secondary{% endif %}">
+                {{ order.statusLabel }}
+              </span>
+            </td>
+            <td class="small text-muted">{{ order.createdAt|date('d/m/Y H:i') }}</td>
+            <td>
+              <select class="form-select form-select-sm" style="min-width:130px"
+                      onchange="updateStatus({{ order.id }}, this.value)">
+                {% for key, label in constant('App\\Entity\\Order::STATUSES') %}
+                  <option value="{{ key }}" {{ order.status == key ? 'selected' : '' }}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+async function updateStatus(id, status) {
+  const form = new FormData();
+  form.append('status', status);
+  const r = await fetch(`/admin/commande/${id}/statut`, { method: 'POST', body: form });
+  const d = await r.json();
+  if (d.success) {
+    showToast('✅ Statut mis à jour : ' + d.label, 'success');
+  }
+}
+</script>
+{% endblock %}

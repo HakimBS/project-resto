@@ -1,0 +1,38 @@
+{# Partial réutilisable : carte d'un plat #}
+<div class="col-sm-6 col-lg-4">
+  <div class="tb-food-card h-100 fade-in">
+    <div class="tb-food-img">
+      <img
+        src="{{ dish.imageUrl ?? 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400' }}"
+        alt="{{ dish.name }}"
+        class="img-fluid w-100 h-100 object-fit-cover"
+        onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'"
+        loading="lazy"
+      />
+      {% if dish.badge %}
+        <span class="tb-food-badge">{{ dish.badge }}</span>
+      {% endif %}
+    </div>
+    <div class="tb-food-body p-3">
+      <div class="tb-rating small mb-1">
+        {% for i in 1..5 %}
+          {{ i <= dish.ratingFloat|round ? '★' : '☆' }}
+        {% endfor %}
+        <span class="text-muted ms-1">{{ dish.rating }} ({{ dish.reviewCount }} avis)</span>
+      </div>
+      <div class="tb-food-name fw-bold">{{ dish.name }}</div>
+      <div class="tb-food-desc text-muted small mb-3">{{ dish.description }}</div>
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="tb-food-price fw-bold">
+          {{ dish.priceFloat|number_format(0) }} DT
+          <small class="text-muted fw-normal">/portion</small>
+        </span>
+        <button
+          class="btn tb-add-btn"
+          onclick="addToCart({{ dish.id }}, '{{ dish.name|e('js') }}')"
+          title="Ajouter au panier"
+        >+</button>
+      </div>
+    </div>
+  </div>
+</div>

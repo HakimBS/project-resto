@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="tb-auth-wrap d-flex min-vh-100">
+
+  {# Panneau gauche décoratif — zellige tunisien #}
+  <div class="tb-auth-left d-none d-lg-flex flex-column align-items-center justify-content-center">
+    <svg class="tb-zellige-canvas" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="zel" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse">
+          <polygon points="35,3 41,25 62,12 49,32 70,35 49,38 62,58 41,45 35,67 29,45 8,58 21,38 0,35 21,32 8,12 29,25"
+                   fill="none" stroke="#D4AC0D" stroke-width="0.8"/>
+          <rect x="24" y="24" width="22" height="22" transform="rotate(45 35 35)" fill="none" stroke="#C0392B" stroke-width="0.6"/>
+          <circle cx="35" cy="35" r="5" fill="none" stroke="#D4AC0D" stroke-width="0.8"/>
+          <line x1="0" y1="0" x2="70" y2="70" stroke="#C0392B" stroke-width="0.3"/>
+          <line x1="70" y1="0" x2="0" y2="70" stroke="#C0392B" stroke-width="0.3"/>
+          <line x1="35" y1="0" x2="35" y2="70" stroke="#D4AC0D" stroke-width="0.3"/>
+          <line x1="0" y1="35" x2="70" y2="35" stroke="#D4AC0D" stroke-width="0.3"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="700" fill="url(#zel)"/>
+    </svg>
+    <div class="tb-auth-left-content text-center">
+      <div class="tb-logo mb-2" style="font-size:2.5rem;color:#D4AC0D">Tabouna<span style="color:#C0392B">.</span></div>
+      <p class="tb-auth-tagline">La saveur tunisienne livrée</p>
+      <div class="tb-dish-showcase my-4">
+        <div class="tb-ring-outer"></div>
+        <div class="tb-ring-mid"></div>
+        <div class="tb-center-plate">🫕</div>
+      </div>
+      <p class="text-muted small fst-italic px-4">
+        "La nourriture est notre terrain commun, un <strong>langage universel</strong> que tout le monde parle."
+      </p>
+    </div>
+  </div>
+
+  {# Panneau droit — formulaire #}
+  <div class="tb-auth-right d-flex align-items-center justify-content-center flex-grow-1">
+    <div class="tb-auth-form-wrap w-100" style="max-width:430px">
+
+      <div class="tb-form-welcome">Bienvenue</div>
+      <h2 class="tb-form-title">Bon <span>Appétit</span> 👋</h2>
+      <p class="text-muted mb-4">Connectez-vous pour commander vos plats tunisiens favoris.</p>
+
+      {# Onglets Login / Inscription #}
+      <div class="tb-auth-tabs mb-4">
+        <a href="{{ path('app_login') }}" class="tb-auth-tab active">Se connecter</a>
+        <a href="{{ path('app_register') }}" class="tb-auth-tab">S'inscrire</a>
+      </div>
+
+      {# Erreur de connexion #}
+      {% if error %}
+        <div class="alert alert-danger d-flex align-items-center gap-2">
+          <i class="bi bi-exclamation-circle"></i>
+          {{ error.messageKey|trans(error.messageData, 'security') }}
+        </div>
+      {% endif %}
+
+      {# Formulaire géré par le firewall Symfony (POST /login) #}
+      <form action="{{ path('app_login') }}" method="POST" novalidate>
+        {# Token CSRF anti-CSRF (géré automatiquement par Symfony security) #}
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}"/>
+
+        <div class="mb-3">
+          <label class="form-label tb-field-label">Adresse email</label>
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">✉️</span>
+            <input
+              type="email"
+              name="_email"
+              value="{{ last_username }}"
+              class="form-control tb-field-input"
+              placeholder="vous@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label tb-field-label">Mot de passe</label>
+          <div class="tb-field-wrap">
+            <span class="tb-field-icon">🔒</span>
+            <input
+              type="password"
+              name="_password"
+              id="loginPwd"
+              class="form-control tb-field-input"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="tb-pwd-toggle" onclick="togglePwdVis()">👁️</button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="_remember_me" id="rememberMe"/>
+            <label class="form-check-label small" for="rememberMe">Se souvenir de moi</label>
+          </div>
+          <a href="#" class="small tb-link-rouge">Mot de passe oublié ?</a>
+        </div>
+
+        <button type="submit" class="btn tb-btn-primary w-100 py-3 fw-bold">
+          Se connecter 🚀
+        </button>
+      </form>
+
+      <div class="text-center my-3 text-muted small">ou continuer avec</div>
+      <div class="d-flex gap-2">
+        <button class="btn tb-social-btn flex-grow-1">🌐 Google</button>
+        <button class="btn tb-social-btn flex-grow-1">📘 Facebook</button>
+      </div>
+
+      <div class="text-center mt-4 small text-muted">
+        Pas encore de compte ?
+        <a href="{{ path('app_register') }}" class="tb-link-rouge fw-semibold">S'inscrire gratuitement</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function togglePwdVis() {
+  const i = document.getElementById('loginPwd');
+  i.type = i.type === 'password' ? 'text' : 'password';
+}
+</script>
+{% endblock %}
+
+{# Pas de navbar/footer sur la page d'auth #}
+{% block footer %}{% endblock %}
